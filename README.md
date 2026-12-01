@@ -27,7 +27,7 @@ npm run desktop        # build the web bundle and open Pace in Electron
 
 **Contents:** [Assignment 5 checklist](#assignment-5-checklist) · [First-time setup](#first-time-setup) · [Commands](#commands) · [Building and deploying](#building-and-deploying) · [Tests and coverage](#tests-and-coverage) · [Security analysis](#security-analysis) · [Compared with the Flutter version](#compared-with-the-flutter-version) · [How it's organised](#how-its-organised) · [Troubleshooting](#troubleshooting)
 
-## Assignment 5 checklist
+## Assignment checklist
 
 | Requirement | Where / how |
 | --- | --- |
@@ -44,6 +44,7 @@ npm run desktop        # build the web bundle and open Pace in Electron
 | Android / iOS builds | `npm run build:android` / `npm run build:ios` (EAS), or a local APK with `npm run build:android:local` |
 | Jest + RNTL tests, 60%+ coverage | 517 tests in `__tests__/`, at about 90% statement and 81% branch coverage (75% is enforced). `npm run test:coverage` writes the HTML report to `coverage/lcov-report/index.html`; the summary is in [docs/test-coverage-report.md](docs/test-coverage-report.md). |
 | Framework comparison | [`docs/framework-comparison.md`](docs/framework-comparison.md) (export it to PDF/Word to submit) |
+| Web performance and SEO strategy | [`docs/web-performance-and-seo.md`](docs/web-performance-and-seo.md): plan for publishing Pace as a website, covering performance budgets against measured baselines, image optimization, code splitting, lazy loading, meta tags / Open Graph, sitemap |
 
 ## First-time setup
 
