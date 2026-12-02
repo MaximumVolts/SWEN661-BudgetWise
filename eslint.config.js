@@ -28,7 +28,7 @@ module.exports = defineConfig([
   expoConfig,
   security.configs.recommended,
   {
-    ignores: ["dist/*", "coverage/*", "build/*"],
+    ignores: ["dist/*", "coverage/*", "build/*", "web/dist/*"],
   },
   // The Electron shell (desktop/) is plain Node/CommonJS.
   {
@@ -47,9 +47,14 @@ module.exports = defineConfig([
       'security/detect-object-injection': 'off',
     },
   },
+  // The web tests' Jest setup (web/jest.config.cjs, web/test/*.cjs) runs in Node, as CommonJS.
+  {
+    files: ['web/**/*.cjs'],
+    languageOptions: { globals: require('globals').node },
+  },
   // Tests read their own fixture and route files from disk; jest.mock factories must use require().
   {
-    files: ['__tests__/**', 'jest.setup.tsx'],
+    files: ['__tests__/**', 'jest.setup.tsx', 'web/__tests__/**', 'web/test/**', 'web/jest.config.cjs'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
       'security/detect-non-literal-fs-filename': 'off',
@@ -106,5 +111,33 @@ module.exports = defineConfig([
   // Routes (Expo Router's file-based routes) read the URL and render a View.
   restrict(['src/views/routes/**'], [
     { group: layer('services', 'repositories', 'controllers', 'screens'), message: 'Routes only read URL params and render a View.' },
+  ]),
+
+  // ── Web app (web/): the same layering, around the shared src/ code ──────────
+  // The service worker runs in its own global scope.
+  {
+    files: ['web/sw/**'],
+    languageOptions: { globals: require('globals').serviceworker },
+  },
+  // The Vite config runs in Node (it reads the build's files to list them for the service worker).
+  {
+    files: ['web/vite.config.ts'],
+    rules: { 'security/detect-non-literal-fs-filename': 'off' },
+  },
+  // Shared UI components only render what they're given.
+  restrict(['web/src/ui/**'], [
+    { group: layer('services', 'repositories', 'platform', 'navigation', 'views'), message: 'UI components only render: data and actions come from props.' },
+    { group: layer('controllers'), allowTypeImports: true, message: 'UI components never use a controller.' },
+    { group: ['**/state/ServicesContext', '**/state/SessionContext'], message: 'UI components only render: services and the session are for controllers.' },
+  ]),
+  // Pages render a controller's data; each page module's Route connects the URL to the controller.
+  restrict(['web/src/views/**'], [
+    { group: layer('services', 'repositories', 'platform'), allowTypeImports: true, message: 'Views get everything from controllers; business logic is in services.' },
+    { group: ['**/state/ServicesContext'], message: 'Views never reach for services: use the page\'s controller.' },
+    { group: ['react-native', 'react-native-*', 'expo-router'], message: 'The web app renders DOM with React Router.' },
+  ]),
+  // The browser repositories (web/src/platform) are data access only.
+  restrict(['web/src/platform/**'], [
+    { group: layer('services', 'controllers', 'views', 'ui', 'state', 'navigation'), allowTypeImports: true, message: 'Repositories only know models (and their data sources).' },
   ]),
 ]);

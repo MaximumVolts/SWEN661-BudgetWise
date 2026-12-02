@@ -43,9 +43,17 @@ yarn-error.*
 # test coverage
 coverage/
 
+# Playwright (end-to-end tests) results and reports
+/test-results/
+/playwright-report/
+/blob-report/
+
 # desktop (Electron) staging and installers
 /build/
 
 # built apps (never commit: they are built per machine)
 *.apk
 *.aab
+
+# web app (Vite) build output
+/web/dist/

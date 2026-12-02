@@ -1,0 +1,8 @@
+{
+  "navigation/appNavigator.ts": "src/navigation/appNavigator.ts",
+  "state/DialogContext.tsx": "src/state/DialogContext.tsx",
+  "state/NoticeContext.tsx": "src/state/NoticeContext.tsx",
+  "state/PreferencesContext.tsx": "src/state/PreferencesContext.tsx",
+  "state/ShortcutsContext.tsx": "src/state/ShortcutsContext.tsx",
+  "services/deviceServices.ts": "src/services/browserServices.ts"
+}

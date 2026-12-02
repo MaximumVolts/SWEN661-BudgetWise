@@ -1,0 +1,80 @@
+/*
+ * Design tokens. Colors are Pace's palette (src/ui/theme.ts); ThemeVariables (App.tsx) replaces
+ * them with the high contrast / colorblind palette when the user turns those on.
+ *
+ * Breakpoints (mobile first; also in hooks/useMediaQuery.ts):
+ *   < 768 px      phone:   bottom tab bar, one column
+ *   768–1023 px   tablet:  navigation rail, wider cards
+ *   ≥ 1024 px     desktop: full sidebar, search in the top bar, two columns
+ */
+:root {
+  --c-bg: #fbfaf6;
+  --c-ink: #1a1a1a;
+  --c-muted: #5b5a55;
+  --c-lime: #e8f26b;
+  --c-olive: #4a5400;
+  --c-navPill: #22260a;
+  --c-navBar: #f1f0ea;
+  --c-red: #c0281e;
+  --c-redBg: #fadcd8;
+  --c-chip: #ebeae4;
+  --c-line: #d3d1c9;
+  --c-outline: #8c8a84;
+  --c-previous: #8c8a84;
+  --c-panel: #f3f2ec;
+  --c-surface: #ffffff;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius-lg: 24px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 8px 32px rgb(0 0 0 / 0.18);
+
+  --gap: 16px;
+  --page-pad: 16px;
+
+  /*
+   * Target sizes. Touch screens get 48 px targets (Android / Apple guidance); a mouse or trackpad
+   * gets denser 36 px controls. Both are well over WCAG 2.5.8's 24 px minimum.
+   */
+  --target: 44px;
+  --target-small: 32px;
+
+  --topbar-h: 56px;
+  --tabbar-h: 64px;
+  --rail-w: 88px;
+  --sidebar-w: 260px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 160ms;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target: 48px;
+    --target-small: 44px;
+  }
+}
+
+@media (pointer: fine) {
+  :root {
+    --target: 36px;
+    --target-small: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-pad: 24px;
+    --gap: 20px;
+    --topbar-h: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-pad: 32px;
+    --gap: 24px;
+  }
+}

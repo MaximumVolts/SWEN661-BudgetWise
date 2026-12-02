@@ -12,7 +12,7 @@ SWEN 661 Team 2 project. Pace is a budgeting app for young professionals, delive
 | Accessibility | Works without color perception |
 | Features | Expense tracking, budget categories, spending trends, bank API (Plaid), bill reminders, colorblind-friendly charts |
 
-Pace is built with Expo SDK 57, TypeScript and Expo Router (which runs on React Navigation). Its web build runs inside Electron (`desktop/`). It uses the React Context API for shared state, and Jest with React Native Testing Library for tests. Earlier prototypes (Flutter, Figma Make/Vite) were removed from the repository and are still in its git history.
+Pace is built with Expo SDK 57, TypeScript and Expo Router (which runs on React Navigation). Its Expo web export is what the Electron desktop app (`desktop/`) runs. Separately, `web/` is a standalone web app for any browser (Vite + React Router, an installable PWA) that shares the same services and controllers. It uses the React Context API for shared state, and Jest (React Native Testing Library for the app, React Testing Library for the web app) and Playwright for tests. Earlier prototypes (Flutter, Figma Make/Vite) were removed from the repository and are still in its git history.
 
 Pace only ever talks to **Plaid's sandbox** (`sandbox.plaid.com`). It can't link a real bank, and there is nowhere to enter real bank details.
 
@@ -24,6 +24,8 @@ npm run desktop        # build the web bundle and open Pace in Electron
 ```
 
 `npm run desktop:dist` builds an installer in `build/desktop-release/`. See [Desktop with Electron](#desktop-windows-macos-linux-with-electron) for details.
+
+**In a browser:** `npm run web` starts the web app (an installable PWA that works offline) at http://localhost:5173. It's a standalone web app, ready for GitHub Pages. See [docs/web-app.md](docs/web-app.md).
 
 **Contents:** [Assignment 5 checklist](#assignment-5-checklist) · [First-time setup](#first-time-setup) · [Commands](#commands) · [Building and deploying](#building-and-deploying) · [Tests and coverage](#tests-and-coverage) · [Security analysis](#security-analysis) · [Compared with the Flutter version](#compared-with-the-flutter-version) · [How it's organised](#how-its-organised) · [Troubleshooting](#troubleshooting)
 
@@ -43,8 +45,10 @@ npm run desktop        # build the web bundle and open Pace in Electron
 | Security analysis | `npm run security`, see [Security analysis](#security-analysis) and [SECURITY.md](SECURITY.md) |
 | Android / iOS builds | `npm run build:android` / `npm run build:ios` (EAS), or a local APK with `npm run build:android:local` |
 | Jest + RNTL tests, 60%+ coverage | 517 tests in `__tests__/`, at about 90% statement and 81% branch coverage (75% is enforced). `npm run test:coverage` writes the HTML report to `coverage/lcov-report/index.html`; the summary is in [docs/test-coverage-report.md](docs/test-coverage-report.md). |
+| Web app testing: Jest, React Testing Library, Playwright, 75%+ coverage | 121 Jest + React Testing Library tests for `web/` (`web/__tests__/`: components, hooks, browser repositories, every page and user interaction) and 5 critical flows in Playwright on Chrome, Firefox and Safari (WebKit) (`web/e2e/`). With the app's tests: 638 tests at 91.9% statements, 83.6% branches, 90.8% functions, 93.9% lines. `npm test -- --coverage` writes `coverage/lcov-report/`. See [Tests and coverage](#tests-and-coverage). |
 | Framework comparison | [`docs/framework-comparison.md`](docs/framework-comparison.md) (export it to PDF/Word to submit) |
 | Web performance and SEO strategy | [`docs/web-performance-and-seo.md`](docs/web-performance-and-seo.md): plan for publishing Pace as a website, covering performance budgets against measured baselines, image optimization, code splitting, lazy loading, meta tags / Open Graph, sitemap |
+| Web app (React Router, PWA, offline) | `web/`: the same features, services and controllers in the browser. React Router, Context API + Zustand, responsive CSS (375 / 768 / 1440 px tested), validated forms, a manifest and service worker, and offline storage (SQLite in IndexedDB). See [docs/web-app.md](docs/web-app.md). `npm run web` |
 
 ## First-time setup
 
@@ -68,14 +72,20 @@ npm run desktop        # build the web bundle and open Pace in Electron
 
 | Command | What it does |
 | --- | --- |
+| `npm run web` | Web app (Vite + React Router) dev server at http://localhost:5173, see [docs/web-app.md](docs/web-app.md) |
+| `npm run web:build` / `npm run web:preview` | Production web build in `web/dist/` (PWA, offline) / serve it at http://localhost:4173 |
+| `npm run web:build:pages` / `npm run web:preview:pages` | The same, built for GitHub Pages (served under `/SWEN661-BudgetWise/`, bank linking off) / serve it at http://localhost:4173/SWEN661-BudgetWise/ |
 | `npm run desktop` | Export the web build and run it in the Electron desktop app |
 | `npm run desktop:dev` | Metro dev server + Electron, with fast refresh |
 | `npm run desktop:pack` | Unpacked desktop app in `build/desktop-release/` (for a quick check) |
 | `npm run desktop:dist` | Desktop installer for this OS (Windows `.exe`, macOS `.dmg`, Linux `.AppImage`) |
 | `npm start` | Start the Metro dev server (for an installed development build) |
 | `npm run android` / `npm run ios` | Build and run a development build on an emulator/simulator or device |
-| `npm test` | All tests (Jest + React Native Testing Library) |
-| `npm run test:coverage` | Tests with a coverage report in `coverage/` (HTML at `coverage/lcov-report/index.html`) |
+| `npm test` | All Jest tests: the Expo app's (React Native Testing Library) and the web app's (React Testing Library) |
+| `npm test -- --coverage` / `npm run test:coverage` | The same, with a coverage report in `coverage/` (HTML at `coverage/lcov-report/index.html`); fails below 75% |
+| `npm run test:web` | Only the web app's Jest tests |
+| `npm run test:e2e:install` | Once: download the browsers Playwright drives (Chromium, Firefox, WebKit) |
+| `npm run test:e2e` | End-to-end tests: builds the web app, serves it, and runs the critical flows in Chrome, Firefox and Safari (WebKit); report: `npx playwright show-report` |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint (Expo config, layer rules, security rules) |
 | `npm run audit` | `npm audit` of the packages that ship in the app |
@@ -171,9 +181,15 @@ Metro picks the `.web.ts(x)` files for the desktop build, so the phone app is un
 ## Tests and coverage
 
 ```sh
-npm test                 # all suites
-npm run test:coverage    # plus coverage: text summary, and HTML in coverage/lcov-report/index.html
+npm test                    # all Jest suites (the Expo app's and the web app's)
+npm test -- --coverage      # plus coverage: text summary, and HTML in coverage/lcov-report/index.html
+npm run test:e2e            # Playwright: the web app's critical flows in Chrome, Firefox and Safari (WebKit)
 ```
+
+Jest runs two projects: **app** (`__tests__/`, the Expo app on jest-expo) and **web** (`web/__tests__/`, the web app in a browser DOM, jsdom, with React Testing Library; config in `web/jest.config.cjs`). One coverage report covers both `src/` and `web/src/`.
+
+### The Expo app (`__tests__/`)
+
 
 | Suite | Kind | Covers |
 | --- | --- | --- |
@@ -201,7 +217,42 @@ npm run test:coverage    # plus coverage: text summary, and HTML in coverage/lco
 | `desktopScreens-test.tsx` | RNTL + navigation | every page in the desktop layout; transactions, budgets, bills, notifications; Monthly Comparison rows, periods, downloads and the Customize panel |
 | `desktopShell-test.tsx` | RNTL + navigation | the desktop frame: sidebar, breadcrumb, top-bar search box, notifications, profile, the shortcuts list, and each keyboard command |
 
-Coverage at the time of writing: **89.6% statements, 80.7% branches, 87.7% functions, 92.1% lines** (517 tests in 23 suites; details in [docs/test-coverage-report.md](docs/test-coverage-report.md)). `npm run test:coverage` fails if any of the four drops below **75%** (`coverageThreshold` in `package.json`).
+### The web app (`web/__tests__/`, React Testing Library)
+
+| Suite | Kind | Covers |
+| --- | --- | --- |
+| `journey-test.tsx` | RTL + router | sign in (and back to the page you opened), create account (every field's error, focus on the first), onboarding, connect bank, reset password, the 404 page |
+| `home-test.tsx` | RTL + router | Home (spending, accounts, transactions, budget, bills, trends, tools, Sync), Accounts, Add account |
+| `activity-test.tsx` | RTL + router | Transactions (search, clear, filters), a transaction (categories, budget, note), Spending and a category |
+| `budgetsAndBills-test.tsx` | RTL + router | budgets (overview, months, form with validation, edit, delete after confirming, manage); bills (upcoming / recurring, add, edit, delete from the menu, pause / resume, mark paid, Esc and focus) |
+| `tools-test.tsx` | RTL + router | savings goals (form, add money), cash flow (range, scenario, expected income added and removed), trends, Monthly Comparison (periods, compact, CSV / PDF, Customize) |
+| `account-test.tsx` | RTL + router | notifications (filters, open, mark all read), settings (every switch restyles the app, reminders, sign out, delete account), profile, statements |
+| `shell-test.tsx` | RTL + router | navigation at 375 / 768 / 1440 px (tab bar + More drawer, rail, sidebar) and on resize; the search combobox by keyboard; shortcuts (Ctrl + 1–9, Ctrl + K, ?, Ctrl + N); offline / update / install banners; notices; focus after navigating |
+| `components-test.tsx` | RTL | reusable components and state: goal cards, AsyncContent, Modal (Esc, backdrop, focus back), confirm / choose / prompt dialogs, notices (pause on hover and focus), page shortcuts, money and status, charts, buttons, icons, list rows, segmented control, hooks (`useLayout`, `useElementWidth`, `useDocumentTitle`) |
+| `platform-test.ts` | unit | the browser repositories: IndexedDB store, SQLite saved to it (bursts, transactions, a failed save tried again), the AES-GCM vault, notifications, statements (CSV download, PDF print), Plaid fetch (base path, forwarding, linking off, offline copy) |
+| `browser-test.tsx` | unit + RTL | the service worker in production (register, offline-ready, an update and "Update now", a reminder opening its page), the navigator on React Router (every target, Back within a stage), the composition root |
+| `main-test.tsx` | RTL | the entry: one tab at a time (Web Lock), and without Web Locks |
+| `smoke-test.tsx` | RTL | the app opens |
+
+The web tests render the real app (`App`, React Router, every page) on the same test services as the Expo tests. `web/test/` holds their setup: a resolver that swaps in the browser modules as the Vite build does, stand-ins for the browser APIs jsdom lacks (IndexedDB, WebCrypto, `<dialog>`, media queries for any width and pointer), and `setViewport()` to test the phone, tablet and desktop layouts.
+
+### End to end (`web/e2e/`, Playwright)
+
+`npm run test:e2e` builds the web app, serves it with `vite preview` (the service worker only runs in a production build), and runs these flows in **Chromium, Firefox and WebKit** (Safari's engine); see `playwright.config.ts`:
+
+| Flow | Spec |
+| --- | --- |
+| 1. Getting started: sign up with validation, onboarding, Home; sign out and in; a link opened while signed out | `account.spec.ts` |
+| 2. A recurring bill: added (validated), kept on the device across visits, edited, deleted after confirming | `money.spec.ts` |
+| 3. A budget and a savings goal: created, shown, money added in a dialog, removed | `money.spec.ts` |
+| 4. Responsive: tab bar + More drawer at 375 px, rail at 768 px, sidebar with search and shortcuts at 1440 px; no sideways scrolling; targets of 24 px+ (44 px+ on a touch screen) | `responsive.spec.ts` |
+| 5. Installable and offline: the manifest; the whole app cached; offline it opens, signs in and shows the saved data | `offline.spec.ts` |
+
+The 44 px touch-target check runs in Chromium only (only Chromium can emulate a touch-only pointer), so it's skipped in Firefox and WebKit. Each test starts in a new browser profile, and the HTML report is in `playwright-report/` (`npx playwright show-report`).
+
+### Coverage
+
+Coverage at the time of writing, over `src/` and `web/src/`: **91.9% statements, 83.6% branches, 90.8% functions, 93.9% lines** (638 tests in 35 suites; `web/src` alone: 97% statements, 90% branches). `npm test -- --coverage` fails if any of the four drops below **75%** (`coverageThreshold` in `package.json`), and writes the HTML report to `coverage/lcov-report/index.html`. The Expo app's own figures from before the web app are in [docs/test-coverage-report.md](docs/test-coverage-report.md).
 
 Tests run the real services on an in-memory SQLite database (sql.js), with Plaid replayed from responses recorded from the sandbox (`__tests__/fixtures/plaid_sandbox`). "Today" is fixed to the recording date, 12 October 2026. Screen tests open the actual routes (`src/views/routes`) with Expo Router's `renderRouter`. Nothing in the tests calls Plaid.
 
