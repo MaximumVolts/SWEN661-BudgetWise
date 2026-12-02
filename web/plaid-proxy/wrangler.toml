@@ -1,0 +1,10 @@
+# Cloudflare Worker that forwards the web app's Plaid sandbox requests (see worker.js).
+# Deploy with: npm run plaid-proxy:deploy
+name = "pace-plaid-proxy"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# The sites allowed to use it: the GitHub Pages site, and the local dev / preview servers.
+ALLOWED_ORIGINS = "https://maximumvolts.github.io,http://localhost:5173,http://localhost:4173"

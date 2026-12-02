@@ -1,9 +1,10 @@
-import fontUrl from '@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialIcons.ttf?url';
+import fontUrl from 'pace:icon-font';
 import glyphs from '@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/MaterialIcons.json';
 
 /**
- * Material Icons, from the same font the phone and desktop apps use (so every icon matches). The
- * font loads once; until it has, icons keep their space but show nothing (no flash of boxes).
+ * Material Icons, from the same font the phone and desktop apps use (so every icon matches). Builds
+ * ship a WOFF2 of only the icons Pace uses (see iconFont() in web/vite.config.ts). The font loads
+ * once; until it has, icons keep their space but show nothing (no flash of boxes).
  */
 const font = new FontFace('PaceIcons', `url(${fontUrl})`, { display: 'block' });
 document.fonts.add(font);

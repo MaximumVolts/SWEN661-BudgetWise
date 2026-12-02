@@ -121,8 +121,18 @@ module.exports = defineConfig([
   },
   // The Vite config runs in Node (it reads the build's files to list them for the service worker).
   {
-    files: ['web/vite.config.ts'],
+    files: ['web/vite.config.ts', 'web/deploy-pages.mjs', 'web/scripts/**'],
     rules: { 'security/detect-non-literal-fs-filename': 'off' },
+  },
+  // Node scripts for the web app (icons, publishing).
+  {
+    files: ['web/scripts/**', 'web/deploy-pages.mjs'],
+    languageOptions: { globals: require('globals').node },
+  },
+  // Modules the Vite build makes (pace:icon-font): there's no file for the import plugin to find.
+  {
+    files: ['web/src/**'],
+    rules: { 'import/no-unresolved': ['error', { ignore: ['^pace:'] }] },
   },
   // Shared UI components only render what they're given.
   restrict(['web/src/ui/**'], [

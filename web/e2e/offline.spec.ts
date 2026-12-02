@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 import { heading, isoInDays, savedOnDevice, signIn, signUp } from './support';
 
 test('the manifest describes an installable app', async ({ request }) => {
-  const manifest = await (await request.get('/manifest.webmanifest')).json();
+  const manifest = await (await request.get('/manifest.json')).json();
   expect(manifest).toEqual(expect.objectContaining({ short_name: 'Pace', display: 'standalone', start_url: './' }));
   expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toEqual(expect.arrayContaining(['192x192', '512x512']));
   expect(manifest.icons.some((i: { purpose?: string }) => i.purpose === 'maskable')).toBe(true);

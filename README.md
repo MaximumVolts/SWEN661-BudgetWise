@@ -45,6 +45,7 @@ npm run desktop        # build the web bundle and open Pace in Electron
 | Security analysis | `npm run security`, see [Security analysis](#security-analysis) and [SECURITY.md](SECURITY.md) |
 | Android / iOS builds | `npm run build:android` / `npm run build:ios` (EAS), or a local APK with `npm run build:android:local` |
 | Jest + RNTL tests, 60%+ coverage | 517 tests in `__tests__/`, at about 90% statement and 81% branch coverage (75% is enforced). `npm run test:coverage` writes the HTML report to `coverage/lcov-report/index.html`; the summary is in [docs/test-coverage-report.md](docs/test-coverage-report.md). |
+| Lighthouse 90+ and web performance (WebP icons, route code splitting, lazy loading, bundle analysis) | 100 in Performance, Accessibility, Best Practices and SEO, on mobile and desktop, for the live site. Scores, screenshots, before / after and the bundle analysis: [docs/lighthouse-report.md](docs/lighthouse-report.md). `npm run web:analyze` writes the bundle treemap to `web/dist/stats.html`. |
 | Web app testing: Jest, React Testing Library, Playwright, 75%+ coverage | 121 Jest + React Testing Library tests for `web/` (`web/__tests__/`: components, hooks, browser repositories, every page and user interaction) and 5 critical flows in Playwright on Chrome, Firefox and Safari (WebKit) (`web/e2e/`). With the app's tests: 638 tests at 91.9% statements, 83.6% branches, 90.8% functions, 93.9% lines. `npm test -- --coverage` writes `coverage/lcov-report/`. See [Tests and coverage](#tests-and-coverage). |
 | Framework comparison | [`docs/framework-comparison.md`](docs/framework-comparison.md) (export it to PDF/Word to submit) |
 | Web performance and SEO strategy | [`docs/web-performance-and-seo.md`](docs/web-performance-and-seo.md): plan for publishing Pace as a website, covering performance budgets against measured baselines, image optimization, code splitting, lazy loading, meta tags / Open Graph, sitemap |
@@ -74,7 +75,10 @@ npm run desktop        # build the web bundle and open Pace in Electron
 | --- | --- |
 | `npm run web` | Web app (Vite + React Router) dev server at http://localhost:5173, see [docs/web-app.md](docs/web-app.md) |
 | `npm run web:build` / `npm run web:preview` | Production web build in `web/dist/` (PWA, offline) / serve it at http://localhost:4173 |
+| `npm run web:analyze` | Production build plus a bundle size treemap in `web/dist/stats.html` (see [docs/lighthouse-report.md](docs/lighthouse-report.md)) |
 | `npm run web:build:pages` / `npm run web:preview:pages` | The same, built for GitHub Pages (served under `/SWEN661-BudgetWise/`, bank linking off) / serve it at http://localhost:4173/SWEN661-BudgetWise/ |
+| `npm run web:deploy:pages` | Build for GitHub Pages and publish to the `gh-pages` branch: https://maximumvolts.github.io/SWEN661-BudgetWise/ |
+| `npm run plaid-proxy:deploy` | Deploy the Plaid forwarder (Cloudflare Worker) that lets the GitHub Pages site link banks; see [web/plaid-proxy/README.md](web/plaid-proxy/README.md) |
 | `npm run desktop` | Export the web build and run it in the Electron desktop app |
 | `npm run desktop:dev` | Metro dev server + Electron, with fast refresh |
 | `npm run desktop:pack` | Unpacked desktop app in `build/desktop-release/` (for a quick check) |

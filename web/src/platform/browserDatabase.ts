@@ -1,4 +1,4 @@
-import initSqlJs, { type Database } from 'sql.js';
+import type { Database } from 'sql.js';
 import wasmUrl from 'sql.js/dist/sql-wasm-browser.wasm?url';
 import { PaceDatabase, type SqlDatabase, type SqlValue } from '../../../src/repositories/database';
 import { keyValueStore } from './keyValueStore';
@@ -111,8 +111,10 @@ export class BrowserSqlDatabase implements SqlDatabase {
  */
 export function browserDatabase(): PaceDatabase {
   return new PaceDatabase(async () => {
+    // The SQLite engine (its JavaScript, then its WebAssembly) loads only when the database is first
+    // needed, not with the page.
     const [SQL, file] = await Promise.all([
-      initSqlJs({ locateFile: () => wasmUrl }),
+      import('sql.js').then(({ default: initSqlJs }) => initSqlJs({ locateFile: () => wasmUrl })),
       keyValueStore.get<Uint8Array>('files', FILE_KEY),
     ]);
     const db = new BrowserSqlDatabase(new SQL.Database(file), (bytes) => keyValueStore.set('files', FILE_KEY, bytes));
