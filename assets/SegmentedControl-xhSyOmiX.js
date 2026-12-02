@@ -1,2 +1,0 @@
-import{T as e,at as t,ot as n}from"./index-CPvAeFNy.js";var r=n(t(),1),i=e();function a({label:e,options:t,selected:n,onSelect:a,block:o}){let s=(0,r.useId)();return(0,i.jsx)(`div`,{role:`radiogroup`,"aria-label":e,className:o?`segmented segmented--block`:`segmented`,children:t.map((e,t)=>(0,i.jsxs)(`label`,{className:t===n?`segmented__option is-selected`:`segmented__option`,children:[(0,i.jsx)(`input`,{type:`radio`,name:s,checked:t===n,onChange:()=>a(t)}),(0,i.jsx)(`span`,{children:e})]},e))})}export{a as t};
-//# sourceMappingURL=SegmentedControl-xhSyOmiX.js.map
