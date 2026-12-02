@@ -1,0 +1,2 @@
+import{at as e,ot as t}from"./index-CPvAeFNy.js";var n=t(e());function r(e,t){let[r,i]=(0,n.useState)({source:e,value:t});return[r.source===e?r.value:t,(0,n.useCallback)(t=>i({source:e,value:t}),[e])]}export{r as t};
+//# sourceMappingURL=useStateFor-CSLb95Vi.js.map
