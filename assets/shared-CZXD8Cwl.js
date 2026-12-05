@@ -1,0 +1,2 @@
+import{t as e}from"./money-BsBwQivo.js";import{T as t,o as n}from"./index-QGnSTtAh.js";var r=t();function i({t,onOpen:i}){return(0,r.jsx)(n,{iconKey:t.iconKey,highlight:t.highlight,title:t.title,subtitle:t.subtitle,trailing:(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(`span`,{className:`visually-hidden`,children:t.amount<0?`Spent `:`Received `}),(0,r.jsx)(e,{value:t.amount,signed:!0})]}),onClick:()=>i(t.id)})}export{i as t};
+//# sourceMappingURL=shared-CZXD8Cwl.js.map

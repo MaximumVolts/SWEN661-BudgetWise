@@ -1,2 +1,0 @@
-import{t as e}from"./money-C375gsgT.js";import{T as t,o as n}from"./index-CbRzSqSK.js";var r=t();function i({t,onOpen:i}){return(0,r.jsx)(n,{iconKey:t.iconKey,highlight:t.highlight,title:t.title,subtitle:t.subtitle,trailing:(0,r.jsx)(e,{value:t.amount,signed:!0}),onClick:()=>i(t.id),label:`${t.title}, ${t.subtitle}, ${t.amount<0?`spent`:`received`} ${Math.abs(t.amount).toFixed(2)} dollars`})}export{i as t};
-//# sourceMappingURL=shared-D0Lmu_nm.js.map
