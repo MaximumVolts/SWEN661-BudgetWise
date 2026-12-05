@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pace: axe accessibility audit</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; color: #1b1d0f; background: #fbfaf6; margin: 0; padding: 32px; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: #4a4d3a; margin: 0 0 24px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .card { background: #fff; border: 1px solid #d9d8cf; border-radius: 16px; padding: 20px; }
+  .card h2 { font-size: 17px; margin: 0 0 12px; }
+  .big { font-size: 44px; font-weight: 700; line-height: 1; color: #1f6b2f; }
+  .big.bad { color: #a4161a; }
+  .label { font-weight: 600; }
+  .muted { color: #4a4d3a; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d9d8cf; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid #ecebe4; font-size: 14px; }
+  th { background: #22260a; color: #fff; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: #1f6b2f; font-weight: 700; }
+  .fail { color: #a4161a; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>axe accessibility audit: 0 violations</h1>
+  <p class="sub">Pace for the web, production build. axe-core 4.14.0 (the engine of axe DevTools) with WCAG 2.0, 2.1 and 2.2 A and AA rules, plus best practices, run by Playwright on every page and state. 2026-12-05.</p>
+  <div class="cards" id="summary">
+    <section class="card" aria-label="Chrome (Chromium)">
+      <h2>Chrome (Chromium)</h2>
+      <p class="big">0</p>
+      <p class="label">violations</p>
+      <p class="muted">67 pages and states checked · 2,690 rule checks passed</p>
+    </section>
+    <section class="card" aria-label="Firefox">
+      <h2>Firefox</h2>
+      <p class="big">0</p>
+      <p class="label">violations</p>
+      <p class="muted">67 pages and states checked · 2,696 rule checks passed</p>
+    </section>
+    <section class="card" aria-label="Safari (WebKit)">
+      <h2>Safari (WebKit)</h2>
+      <p class="big">0</p>
+      <p class="label">violations</p>
+      <p class="muted">67 pages and states checked · 2,687 rule checks passed</p>
+    </section>
+  </div>
+  <table>
+    <caption class="muted" style="caption-side: top; text-align: left; padding-bottom: 8px">Every page and state checked (rule checks passed in Chrome (Chromium))</caption>
+    <thead><tr><th scope="col">Page or state</th><th scope="col">Part</th><th scope="col" class="num">Rules passed</th><th scope="col" class="num">Chrome (Chromium)</th><th scope="col" class="num">Firefox</th><th scope="col" class="num">Safari (WebKit)</th></tr></thead>
+    <tbody>
+      <tr><td>Colorblind mode: Home</td><td>colorblind</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Colorblind mode: Budgets</td><td>colorblind</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Colorblind mode: Bills</td><td>colorblind</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Colorblind mode: Cash flow</td><td>colorblind</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Colorblind mode: Settings</td><td>colorblind</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Dialog: a choice sheet (bill actions)</td><td>dialogs</td><td class="num">20</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Dialog: a confirmation (delete budget)</td><td>dialogs</td><td class="num">22</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Dialog: a text prompt (add money)</td><td>dialogs</td><td class="num">21</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Panel: Customize, Data</td><td>dialogs</td><td class="num">25</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Panel: Customize, Visual</td><td>dialogs</td><td class="num">25</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Dialog: keyboard shortcuts</td><td>dialogs</td><td class="num">26</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Search box with results</td><td>dialogs</td><td class="num">47</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>A notice (message)</td><td>dialogs</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast + Colorblind mode: Home</td><td>high-contrast-colorblind</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast + Colorblind mode: Budgets</td><td>high-contrast-colorblind</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast + Colorblind mode: Bills</td><td>high-contrast-colorblind</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast + Colorblind mode: Cash flow</td><td>high-contrast-colorblind</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast + Colorblind mode: Settings</td><td>high-contrast-colorblind</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast: Home</td><td>high-contrast</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast: Budgets</td><td>high-contrast</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast: Bills</td><td>high-contrast</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast: Cash flow</td><td>high-contrast</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>High contrast: Settings</td><td>high-contrast</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Tablet (768 px): Home</td><td>layouts</td><td class="num">40</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Tablet (768 px): Transactions</td><td>layouts</td><td class="num">41</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Tablet (768 px): Monthly Comparison</td><td>layouts</td><td class="num">38</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Tablet (768 px): Settings</td><td>layouts</td><td class="num">39</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Phone (375 px): Home</td><td>layouts</td><td class="num">40</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Phone (375 px): Transactions</td><td>layouts</td><td class="num">41</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Phone (375 px): Bills</td><td>layouts</td><td class="num">41</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Phone (375 px): Monthly Comparison</td><td>layouts</td><td class="num">38</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Phone (375 px): Settings</td><td>layouts</td><td class="num">39</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Phone (375 px): the More drawer</td><td>layouts</td><td class="num">22</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Home</td><td>pages</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Accounts</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Add account</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Transactions</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Spending</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Budgets</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Budget categories</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>New budget</td><td>pages</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Bills: upcoming</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Bills: recurring</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Add a recurring expense</td><td>pages</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Monthly Comparison</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Savings goals</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>New goal</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Cash flow</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Add expected income</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Trends</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Notifications</td><td>pages</td><td class="num">43</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Settings</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Profile</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Statements</td><td>pages</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Page not found</td><td>pages</td><td class="num">29</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>A transaction</td><td>pages</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>A spending category</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>A budget category</td><td>pages</td><td class="num">44</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>A bill</td><td>pages</td><td class="num">45</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Sign in</td><td>signed-out</td><td class="num">37</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Sign in, with errors</td><td>signed-out</td><td class="num">37</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Reset password</td><td>signed-out</td><td class="num">37</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Create account</td><td>signed-out</td><td class="num">38</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Create account, with errors</td><td>signed-out</td><td class="num">38</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Onboarding</td><td>signed-out</td><td class="num">36</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Connect bank</td><td>signed-out</td><td class="num">35</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+      <tr><td>Reset password: the security question</td><td>signed-out</td><td class="num">37</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td><td class="num ok">0 ✓</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

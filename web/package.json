@@ -1,0 +1,5 @@
+{
+  "//": "The web app (Vite) is ES modules; its dependencies are in the root package.json.",
+  "private": true,
+  "type": "module"
+}
