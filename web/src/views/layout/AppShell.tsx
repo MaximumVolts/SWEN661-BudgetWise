@@ -107,8 +107,10 @@ export function AppShell() {
             {layout !== 'desktop' && <IconButton icon="search" label="Search transactions" onClick={() => keys.run({ kind: 'search' })} />}
             <IconButton icon="notifications-none" label="Notifications" badge={shell.unreadCount} onClick={shell.openNotifications} />
             {layout !== 'phone' && <IconButton icon="keyboard" label="Keyboard shortcuts" onClick={shell.openShortcuts} className="hide-coarse" />}
-            <button type="button" className="avatar" onClick={shell.openProfile} aria-label={`Profile${shell.profile ? `: ${shell.profile.name}` : ''}`} title="Profile">
-              {shell.profile?.initials ?? ''}
+            {/* Named by its text (WCAG 2.5.3): the initials are decoration, the name says whose profile. */}
+            <button type="button" className="avatar" onClick={shell.openProfile} title="Profile">
+              <span aria-hidden>{shell.profile?.initials ?? ''}</span>
+              <span className="visually-hidden">Profile{shell.profile ? `: ${shell.profile.name}` : ''}</span>
             </button>
           </div>
         </header>

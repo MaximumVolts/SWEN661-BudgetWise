@@ -141,6 +141,31 @@ describe('Modal', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  test('Tab and Shift+Tab go round the dialog’s controls, never out of it', async () => {
+    const user = userEvent.setup();
+    render(<Opener kind="sheet" />);
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    const dialog = screen.getByRole('dialog');
+    const close = within(dialog).getByRole('button', { name: 'Close' });
+    const ok = within(dialog).getByRole('button', { name: 'OK' });
+    close.focus();
+    await user.tab();
+    expect(ok).toHaveFocus();
+    await user.tab(); // past the last: back to the first
+    expect(close).toHaveFocus();
+    await user.tab({ shift: true }); // before the first: the last
+    expect(ok).toHaveFocus();
+  });
+
+  test('a long reference list is a focusable, named region, so the keyboard can scroll it', () => {
+    render(
+      <Modal title="Shortcuts" onClose={() => {}} scrollLabel="Shortcuts list">
+        <p>Lots of text</p>
+      </Modal>,
+    );
+    expect(screen.getByRole('region', { name: 'Shortcuts list' })).toHaveAttribute('tabindex', '0');
+  });
+
   test('an alert is an alertdialog', async () => {
     const user = userEvent.setup();
     render(<Opener kind="dialog" />);

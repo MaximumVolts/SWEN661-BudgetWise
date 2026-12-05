@@ -54,7 +54,7 @@ module.exports = defineConfig([
   },
   // Tests read their own fixture and route files from disk; jest.mock factories must use require().
   {
-    files: ['__tests__/**', 'jest.setup.tsx', 'web/__tests__/**', 'web/test/**', 'web/jest.config.cjs'],
+    files: ['__tests__/**', 'jest.setup.tsx', 'web/__tests__/**', 'web/test/**', 'web/jest.config.cjs', 'web/e2e/**'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
       'security/detect-non-literal-fs-filename': 'off',

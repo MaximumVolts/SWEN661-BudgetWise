@@ -24,7 +24,7 @@ export function TransactionsPage({ c }: { c: TransactionsController }) {
     <Page>
       <PageHeader title="Transactions" />
       <div className="toolbar">
-        <div className="search search--page" role="search">
+        <div className="search search--page" role="search" aria-label="Transactions">
           <Icon name="search" className="search__icon" />
           <input
             type="search"
@@ -60,7 +60,8 @@ export function TransactionsPage({ c }: { c: TransactionsController }) {
           ) : (
             <div className="day-groups" aria-live="polite">
               {groups.map((g) => (
-                <section key={g.dayLabel} className="day-group" aria-label={g.dayLabel}>
+                // Days are headed (h2), not landmarks: dozens of regions would flood the landmarks list.
+                <section key={g.dayLabel} className="day-group">
                   <h2 className="day-group__head">
                     <span>{g.dayLabel}</span>
                     <span className="day-group__total">{signedMoney(g.total)}</span>

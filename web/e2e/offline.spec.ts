@@ -23,6 +23,9 @@ test('offline: the app opens, signs in, and the data saved on the device is ther
   await expect
     .poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).length))).reduce((a, b) => a + b, 0)))
     .toBeGreaterThan(20);
+  // A first visit is ready to work offline; it isn't an update (WebKit reported it as one once).
+  await expect(page.getByText('Pace is ready to work offline.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Update now' })).toHaveCount(0);
 
   // Something to find later: a bill.
   await page.goto('/bill-form');

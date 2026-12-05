@@ -52,7 +52,7 @@ export const GlobalSearch = forwardRef<HTMLInputElement, { shell: ShellControlle
 
   const expanded = open && results.length > 0;
   return (
-    <div className="search" role="search">
+    <div className="search" role="search" aria-label="Pace">
       <Icon name="search" className="search__icon" />
       <input
         ref={ref}
@@ -63,7 +63,7 @@ export const GlobalSearch = forwardRef<HTMLInputElement, { shell: ShellControlle
         aria-label="Search transactions or go to a page"
         role="combobox"
         aria-expanded={expanded}
-        aria-controls={listId}
+        aria-controls={expanded ? listId : undefined}
         aria-autocomplete="list"
         aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
         autoComplete="off"

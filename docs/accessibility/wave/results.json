@@ -1,0 +1,145 @@
+[
+  {
+    "name": "Sign in",
+    "file": "01-sign-in",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "2",
+    "features": "3",
+    "structure": "4",
+    "aria": "8",
+    "text": "0Errors 0Contrast Errors 2Alerts 3Features 4Structure 8ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Create account",
+    "file": "02-create-account",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "2",
+    "features": "12",
+    "structure": "4",
+    "aria": "13",
+    "text": "0Errors 0Contrast Errors 2Alerts 12Features 4Structure 13ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Home",
+    "file": "03-home",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "2",
+    "features": "3",
+    "structure": "21",
+    "aria": "71",
+    "text": "0Errors 0Contrast Errors 2Alerts 3Features 21Structure 71ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Transactions",
+    "file": "04-transactions",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "3",
+    "structure": "72",
+    "aria": "98",
+    "text": "0Errors 0Contrast Errors 1Alerts 3Features 72Structure 98ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Spending",
+    "file": "05-spending",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "2",
+    "features": "6",
+    "structure": "12",
+    "aria": "42",
+    "text": "0Errors 0Contrast Errors 2Alerts 6Features 12Structure 42ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Budgets",
+    "file": "06-budgets",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "6",
+    "structure": "12",
+    "aria": "45",
+    "text": "0Errors 0Contrast Errors 1Alerts 6Features 12Structure 45ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Bills (recurring)",
+    "file": "07-bills",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "5",
+    "structure": "15",
+    "aria": "73",
+    "text": "0Errors 0Contrast Errors 1Alerts 5Features 15Structure 73ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Monthly Comparison",
+    "file": "08-comparison",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "5",
+    "features": "3",
+    "structure": "12",
+    "aria": "44",
+    "text": "0Errors 0Contrast Errors 5Alerts 3Features 12Structure 44ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 9.9 out of 10"
+  },
+  {
+    "name": "Savings goals",
+    "file": "09-goals",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "3",
+    "structure": "13",
+    "aria": "45",
+    "text": "0Errors 0Contrast Errors 1Alerts 3Features 13Structure 45ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Cash flow",
+    "file": "10-cash-flow",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "9",
+    "structure": "14",
+    "aria": "45",
+    "text": "0Errors 0Contrast Errors 1Alerts 9Features 14Structure 45ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Settings",
+    "file": "11-settings",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "3",
+    "structure": "16",
+    "aria": "79",
+    "text": "0Errors 0Contrast Errors 1Alerts 3Features 16Structure 79ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Profile",
+    "file": "12-profile",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "6",
+    "structure": "14",
+    "aria": "46",
+    "text": "0Errors 0Contrast Errors 1Alerts 6Features 14Structure 46ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  },
+  {
+    "name": "Dialog: bill actions",
+    "file": "13-dialog",
+    "errors": "0",
+    "contrast": "0",
+    "alerts": "1",
+    "features": "5",
+    "structure": "17",
+    "aria": "81",
+    "text": "0Errors 0Contrast Errors 1Alerts 5Features 17Structure 81ARIA Congratulations! No errors were detected! Manual testing is still necessary to ensure compliance and optimal accessibility. AIM Score: 10 out of 10"
+  }
+]

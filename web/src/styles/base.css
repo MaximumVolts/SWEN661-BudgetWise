@@ -71,6 +71,13 @@ svg {
   outline-offset: 2px;
 }
 
+/* Text fields and the search box: the ring goes round the visible box (the input inside is bare). */
+.field__box:has(:focus-visible),
+.search:has(.search__input:focus-visible) {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
 /* Dark surfaces get a lime ring, which shows on them. */
 .card--dark :focus-visible,
 .notice :focus-visible,

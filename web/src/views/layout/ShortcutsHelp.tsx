@@ -6,7 +6,7 @@ const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 /** The keyboard shortcuts list (? or Ctrl/⌘ + /). */
 export function ShortcutsHelp({ onClose }: { onClose(): void }) {
   return (
-    <Modal title="Keyboard shortcuts" onClose={onClose} kind="dialog">
+    <Modal title="Keyboard shortcuts" onClose={onClose} kind="dialog" scrollLabel="Shortcuts list">
       <div className="shortcuts">
         {SHORTCUT_GROUPS.map((group) => (
           <section key={group.title} className="shortcuts__group" aria-label={group.title}>

@@ -19,7 +19,8 @@ const worker = (state: ServiceWorkerState = 'installed') => Object.assign(new Ev
 type FakeWorker = ReturnType<typeof worker>;
 
 function fakeServiceWorker({ controller, waiting, fail }: { controller?: boolean; waiting?: FakeWorker; fail?: boolean } = {}) {
-  const registration = Object.assign(new EventTarget(), { waiting: waiting ?? null, installing: null as FakeWorker | null });
+  // A page with a controller has an active worker (the version running now).
+  const registration = Object.assign(new EventTarget(), { waiting: waiting ?? null, installing: null as FakeWorker | null, active: controller ? worker('activated') : null });
   const container = Object.assign(new EventTarget(), {
     controller: controller ? {} : null,
     ready: Promise.resolve(registration),

@@ -36,6 +36,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -91,6 +92,7 @@
     "test:web": "jest --selectProjects web",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium firefox webkit",
+    "test:a11y": "playwright test web/e2e/a11y.spec.ts web/e2e/keyboard.spec.ts web/e2e/semantics.spec.ts && node web/scripts/a11y-report.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "audit": "npm audit --omit=dev",

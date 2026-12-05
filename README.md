@@ -45,6 +45,7 @@ npm run desktop        # build the web bundle and open Pace in Electron
 | Security analysis | `npm run security`, see [Security analysis](#security-analysis) and [SECURITY.md](SECURITY.md) |
 | Android / iOS builds | `npm run build:android` / `npm run build:ios` (EAS), or a local APK with `npm run build:android:local` |
 | Jest + RNTL tests, 60%+ coverage | 517 tests in `__tests__/`, at about 90% statement and 81% branch coverage (75% is enforced). `npm run test:coverage` writes the HTML report to `coverage/lcov-report/index.html`; the summary is in [docs/test-coverage-report.md](docs/test-coverage-report.md). |
+| Web accessibility (axe, WAVE, Lighthouse, keyboard, screen reader) and cross-browser testing | axe: 0 violations on 67 pages and states in Chrome, Firefox and Safari (WebKit); Lighthouse Accessibility 100; keyboard-only, focus-management and semantic-HTML tests in all three browsers; the NVDA video script; browser-specific issues and fixes. See [docs/accessibility-testing.md](docs/accessibility-testing.md). `npm run test:a11y` |
 | Lighthouse 90+ and web performance (WebP icons, route code splitting, lazy loading, bundle analysis) | 100 in Performance, Accessibility, Best Practices and SEO, on mobile and desktop, for the live site. Scores, screenshots, before / after and the bundle analysis: [docs/lighthouse-report.md](docs/lighthouse-report.md). `npm run web:analyze` writes the bundle treemap to `web/dist/stats.html`. |
 | Web app testing: Jest, React Testing Library, Playwright, 75%+ coverage | 121 Jest + React Testing Library tests for `web/` (`web/__tests__/`: components, hooks, browser repositories, every page and user interaction) and 5 critical flows in Playwright on Chrome, Firefox and Safari (WebKit) (`web/e2e/`). With the app's tests: 638 tests at 91.9% statements, 83.6% branches, 90.8% functions, 93.9% lines. `npm test -- --coverage` writes `coverage/lcov-report/`. See [Tests and coverage](#tests-and-coverage). |
 | Framework comparison | [`docs/framework-comparison.md`](docs/framework-comparison.md) (export it to PDF/Word to submit) |
@@ -88,6 +89,7 @@ npm run desktop        # build the web bundle and open Pace in Electron
 | `npm test` | All Jest tests: the Expo app's (React Native Testing Library) and the web app's (React Testing Library) |
 | `npm test -- --coverage` / `npm run test:coverage` | The same, with a coverage report in `coverage/` (HTML at `coverage/lcov-report/index.html`); fails below 75% |
 | `npm run test:web` | Only the web app's Jest tests |
+| `npm run test:a11y` | Accessibility tests (axe on every page and state, keyboard and focus, semantic HTML) in Chrome, Firefox and WebKit, then the report in `docs/accessibility/axe-report.html` |
 | `npm run test:e2e:install` | Once: download the browsers Playwright drives (Chromium, Firefox, WebKit) |
 | `npm run test:e2e` | End-to-end tests: builds the web app, serves it, and runs the critical flows in Chrome, Firefox and Safari (WebKit); report: `npx playwright show-report` |
 | `npm run typecheck` | TypeScript check |

@@ -42,14 +42,18 @@ export function useServiceWorker() {
     let live = true;
     // The store keeps the function itself (a Zustand setter, not React's setState).
     const offerUpdate = (worker: ServiceWorker) => live && setApplyUpdate(() => worker.postMessage({ type: 'SKIP_WAITING' }));
+    // An installed worker is an update when another one is already active. (Not "when the page has a
+    // controller": the very first worker takes control as soon as it activates, and WebKit reports
+    // it installed after that, which made a first visit offer an "update".)
+    const isUpdate = (registration: ServiceWorkerRegistration, worker: ServiceWorker) => !!registration.active && registration.active !== worker;
     const watch = (registration: ServiceWorkerRegistration) => {
-      if (registration.waiting && navigator.serviceWorker.controller) offerUpdate(registration.waiting);
+      if (registration.waiting && isUpdate(registration, registration.waiting)) offerUpdate(registration.waiting);
       registration.addEventListener('updatefound', () => {
         const worker = registration.installing;
         worker?.addEventListener('statechange', () => {
           if (worker.state !== 'installed') return;
           // A first install means the app is now cached; otherwise it's an update waiting.
-          if (navigator.serviceWorker.controller) offerUpdate(worker);
+          if (isUpdate(registration, worker)) offerUpdate(worker);
           else if (live) setOfflineReady(true);
         });
       });
